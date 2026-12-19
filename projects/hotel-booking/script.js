@@ -11,7 +11,7 @@ const CATEGORIES = [
     name: "Standard Suite",
     inventoryCount: 9,
     maxGuests: 2,
-    ratePerNight: 0, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
+    ratePerNight: 12000, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
     mediaClass: "suite-media-standard",
     summary: "Comfortable, thoughtfully appointed suite ideal for solo stays or couples. TODO: Add exact bed size and amenities."
   },
@@ -19,8 +19,8 @@ const CATEGORIES = [
     id: "executive",
     name: "Executive Suite",
     inventoryCount: 3,
-    maxGuests: 4,
-    ratePerNight: 0, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
+    maxGuests: 3,
+    ratePerNight: 15000, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
     mediaClass: "suite-media-executive",
     summary: "Spacious signature suite with extra seating for business travelers or longer stays. TODO: Add exact perks."
   }
