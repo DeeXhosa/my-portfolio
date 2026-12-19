@@ -1,7 +1,7 @@
 // TODO: Replace placeholder rates, currency, and WhatsApp number with approved hotel details
 const CONFIG = {
-  currencyPrefix: "TODO ", // e.g. "₦" or "$"
-  whatsappNumber: "TODO_WHATSAPP_NUMBER", // digits only, country code first
+  currencyPrefix: "₦", // TODO: Confirm currency symbol
+  whatsappNumber: "TODO_WHATSAPP_NUMBER", // digits only, e.g. 2348012345678
   storageKey: "eparagon_prototype_request_v1"
 };
 
@@ -11,16 +11,18 @@ const CATEGORIES = [
     name: "Standard Suite",
     inventoryCount: 9,
     maxGuests: 2,
-    ratePerNight: 0, // TODO: Set indicative nightly rate
-    summary: "TODO: Bed size, AC, Wi-Fi, and standard perks."
+    ratePerNight: 0, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
+    mediaClass: "suite-media-standard",
+    summary: "Comfortable, thoughtfully appointed suite ideal for solo stays or couples. TODO: Add exact bed size and amenities."
   },
   {
     id: "executive",
     name: "Executive Suite",
     inventoryCount: 3,
     maxGuests: 4,
-    ratePerNight: 0, // TODO: Set indicative nightly rate
-    summary: "TODO: Larger layout, lounge seating, and executive perks."
+    ratePerNight: 0, // TODO: Set indicative nightly rate (0 shows "Rate on inquiry")
+    mediaClass: "suite-media-executive",
+    summary: "Spacious signature suite with extra seating for business travelers or longer stays. TODO: Add exact perks."
   }
 ];
 
@@ -32,7 +34,7 @@ const state = {
   guestName: "",
   addonRestaurant: false,
   addonLounge: false,
-  selections: {} // { [categoryId]: requestedRoomsCount }
+  selections: {}
 };
 
 const els = {
@@ -99,22 +101,27 @@ function renderSuites() {
       const rateLabel =
         cat.ratePerNight > 0
           ? `${CONFIG.currencyPrefix}${cat.ratePerNight.toLocaleString()} / night`
-          : "Rate: TODO";
+          : "Rate on inquiry";
       const fitsGuests = cat.maxGuests >= state.guests;
 
       return `
-        <article class="card">
-          <div class="media-placeholder" data-todo="Add ${cat.name} photo">
-            <span>TODO: ${cat.name} Photo</span>
+        <article class="suite-card">
+          <div class="media-box ${cat.mediaClass}">
+            <span class="media-tag">TODO: ${cat.name} Photo</span>
           </div>
-          <div class="card-body">
-            <h3>${cat.name} (${cat.inventoryCount} suites)</h3>
-            <p>${cat.summary}</p>
-            <p class="note">Max ${cat.maxGuests} guests · ${rateLabel}</p>
-            ${!fitsGuests ? `<p class="disclaimer">Exceeds max guests for selected stay.</p>` : ""}
-            <button type="button" class="btn" data-add-category="${cat.id}">
-              Request ${cat.name}
-            </button>
+          <div class="suite-body">
+            <div class="suite-top">
+              <h3>${cat.name}</h3>
+              <span class="inventory-pill">${cat.inventoryCount} Suites</span>
+            </div>
+            <p class="suite-desc">${cat.summary}</p>
+            ${!fitsGuests ? `<p class="warn-text">Note: Max ${cat.maxGuests} guests per suite.</p>` : ""}
+            <div class="suite-meta">
+              <span class="rate-text">${rateLabel}</span>
+              <button type="button" class="btn btn-primary btn-sm" data-add-category="${cat.id}">
+                Request Suite
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -124,7 +131,7 @@ function renderSuites() {
 
 function buildSummaryText(nights) {
   const lines = [
-    "E Paragon Hotel — Reservation Request (Prototype)",
+    "E Paragon Hotel — Reservation Request",
     `Dates: ${state.checkin} to ${state.checkout} (${nights} night(s))`,
     `Guests: ${state.guests}`
   ];
@@ -146,7 +153,7 @@ function buildSummaryText(nights) {
 function renderDrawer() {
   const nights = calculateNights();
   els.staySummary.textContent =
-    `Stay: ${state.checkin} → ${state.checkout} (${nights} night(s), ${state.guests} guest(s))`;
+    `Selected stay: ${state.checkin} to ${state.checkout} · ${nights} night(s) · ${state.guests} guest(s)`;
 
   let totalRooms = 0;
   let subtotal = 0;
@@ -162,11 +169,12 @@ function renderDrawer() {
       <div class="request-row">
         <div>
           <strong>${cat.name}</strong>
-          <div class="note">${qty} room(s) × ${nights} night(s)</div>
+          <div style="font-size:0.82rem;color:#5f6662;">${qty} suite(s) × ${nights} night(s)</div>
         </div>
-        <div>
-          <button type="button" data-qty-delta="${cat.id}:-1">-</button>
-          <button type="button" data-qty-delta="${cat.id}:1">+</button>
+        <div class="qty-controls">
+          <button type="button" data-qty-delta="${cat.id}:-1" aria-label="Remove one">−</button>
+          <span>${qty}</span>
+          <button type="button" data-qty-delta="${cat.id}:1" aria-label="Add one">+</button>
         </div>
       </div>
     `);
@@ -174,10 +182,10 @@ function renderDrawer() {
 
   els.requestCount.textContent = String(totalRooms);
   els.requestItems.innerHTML =
-    rows.join("") || `<p class="note">No suites selected yet.</p>`;
+    rows.join("") || `<p style="color:#5f6662;font-size:0.9rem;">No suites selected yet. Choose a suite to build your request.</p>`;
 
   els.requestTotal.textContent =
-    subtotal > 0 ? `${CONFIG.currencyPrefix}${subtotal.toLocaleString()}` : "TODO";
+    subtotal > 0 ? `${CONFIG.currencyPrefix}${subtotal.toLocaleString()}` : "Confirmed by desk";
 
   const summary = buildSummaryText(nights);
   els.whatsappLink.href =
@@ -200,7 +208,7 @@ function adjustCategory(catId, delta) {
   renderDrawer();
 }
 
-// Events
+// Event listeners
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -223,6 +231,7 @@ els.stayForm.addEventListener("submit", (e) => {
   saveState();
   renderSuites();
   renderDrawer();
+  document.getElementById("suites").scrollIntoView({ behavior: "smooth" });
 });
 
 els.suitesGrid.addEventListener("click", (e) => {
