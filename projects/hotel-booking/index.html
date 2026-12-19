@@ -3,154 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TODO: Confirm final SEO title and meta description for E Paragon Hotel -->
-  <title>E Paragon Hotel — Boutique Stays &amp; Dining</title>
+  <!-- TODO: Confirm final SEO title and meta description -->
+  <title>E Paragon Hotel — Boutique Suites & Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <!-- Navigation -->
   <header class="site-header">
-    <a href="#top" class="brand">E Paragon Hotel</a>
-    <nav aria-label="Primary">
+    <a href="#top" class="brand">
+      <span class="brand-mark">EP</span>
+      <span>E Paragon Hotel</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
       <a href="#suites">Suites</a>
       <a href="#dining">Dining</a>
       <a href="#reception">Reception</a>
     </nav>
-    <button type="button" id="open-drawer-btn" class="btn btn-outline">
-      Request (<span id="request-count">0</span>)
+    <button type="button" id="open-drawer-btn" class="btn btn-primary btn-sm">
+      Request <span class="badge" id="request-count">0</span>
     </button>
   </header>
 
   <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
-      <p class="eyebrow">Boutique Prototype · 12 Suites</p>
-      <h1>Quiet comfort, direct reception care.</h1>
-      <!-- TODO: Replace with approved hero photo (or keep CSS gradient placeholder) -->
-      <div class="media-placeholder hero-media" data-todo="Add hero hotel photo">
-        <span>TODO: Hero Image Placeholder</span>
-      </div>
+      <!-- TODO: Replace .hero-bg background image in styles.css with your real hotel photo -->
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-      <form id="stay-form" class="stay-bar">
-        <label>
-          Check-in
-          <input type="date" id="checkin" required>
-        </label>
-        <label>
-          Check-out
-          <input type="date" id="checkout" required>
-        </label>
-        <label>
-          Guests
-          <select id="guests">
-            <option value="1">1 Guest</option>
-            <option value="2" selected>2 Guests</option>
-            <option value="3">3 Guests</option>
-            <option value="4">4 Guests</option>
-          </select>
-        </label>
-        <button type="submit" class="btn">Update Stay</button>
-      </form>
-      <p id="stay-summary" class="stay-summary"></p>
+      <div class="hero-content container">
+        <p class="eyebrow">Boutique Hotel · 12 Suites</p>
+        <h1>Quiet comfort,<br><em>direct reception care.</em></h1>
+        <p class="hero-subtitle">
+          An intimate stay featuring 9 Standard and 3 Executive suites, paired with an on-site restaurant and evening bar/lounge.
+        </p>
+
+        <!-- Floating Booking Bar -->
+        <form id="stay-form" class="stay-bar">
+          <div class="field">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" required>
+          </div>
+          <div class="divider" aria-hidden="true"></div>
+          <div class="field">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" required>
+          </div>
+          <div class="divider" aria-hidden="true"></div>
+          <div class="field">
+            <label for="guests">Guests</label>
+            <select id="guests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent">Update Stay</button>
+        </form>
+        <p id="stay-summary" class="stay-summary"></p>
+      </div>
     </section>
 
-    <section id="suites" class="section">
+    <!-- Suites Section -->
+    <section id="suites" class="section container">
       <div class="section-head">
-        <h2>Suites</h2>
+        <div>
+          <p class="eyebrow dark">Accommodations</p>
+          <h2>Our Suites</h2>
+        </div>
         <div class="filters" role="group" aria-label="Filter suites">
           <button type="button" class="filter-btn active" data-category="all">All (12)</button>
           <button type="button" class="filter-btn" data-category="standard">Standard (9)</button>
           <button type="button" class="filter-btn" data-category="executive">Executive (3)</button>
         </div>
       </div>
-      <p class="note">
+
+      <p class="section-note">
         <!-- TODO: Confirm whether public nightly rates should appear or say "Rates on inquiry" -->
-        Indicative prototype rates shown. Final room allocation is confirmed by reception.
+        Indicative prototype rates shown. Final room allocation is confirmed directly by reception.
       </p>
-      <div id="suites-grid" class="grid"></div>
+
+      <div id="suites-grid" class="suites-grid"></div>
     </section>
 
-    <section id="dining" class="section">
-      <h2>Restaurant &amp; Bar/Lounge</h2>
-      <div class="grid two-col">
-        <article class="card">
-          <div class="media-placeholder" data-todo="Add restaurant photo">
-            <span>TODO: Restaurant Photo Placeholder</span>
-          </div>
-          <div class="card-body">
-            <h3>E Paragon Restaurant</h3>
-            <!-- TODO: Add actual dining hours and signature dishes -->
-            <p>Hours: TODO (e.g., 07:00 – 22:00). Breakfast, lunch, and dinner service.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="media-placeholder" data-todo="Add bar/lounge photo">
-            <span>TODO: Bar/Lounge Photo Placeholder</span>
-          </div>
-          <div class="card-body">
-            <h3>Bar &amp; Lounge</h3>
-            <!-- TODO: Add lounge hours and drink highlights -->
-            <p>Hours: TODO (e.g., 16:00 – 23:30). Evening drinks, unwind space, and casual bites.</p>
-          </div>
-        </article>
+    <!-- Dining & Lounge Section -->
+    <section id="dining" class="section dining-section">
+      <div class="container">
+        <p class="eyebrow dark">On-Site Hospitality</p>
+        <h2>Restaurant &amp; Bar/Lounge</h2>
+        <div class="dining-grid">
+          <article class="dining-card">
+            <div class="media-box dining-media-1">
+              <!-- TODO: Replace with restaurant photo -->
+              <span class="media-tag">TODO: Restaurant Photo</span>
+            </div>
+            <div class="dining-body">
+              <span class="pill">Dining</span>
+              <h3>E Paragon Restaurant</h3>
+              <!-- TODO: Update with actual dining hours and signature dishes -->
+              <p>Morning breakfast, business lunches, and relaxed evening dinners prepared fresh on-site.</p>
+              <p class="meta-line">Hours: TODO (e.g., 07:00 – 22:00)</p>
+            </div>
+          </article>
+
+          <article class="dining-card">
+            <div class="media-box dining-media-2">
+              <!-- TODO: Replace with bar/lounge photo -->
+              <span class="media-tag">TODO: Bar & Lounge Photo</span>
+            </div>
+            <div class="dining-body">
+              <span class="pill">Evening</span>
+              <h3>Bar &amp; Lounge</h3>
+              <!-- TODO: Update with actual lounge hours and drink highlights -->
+              <p>A calm, comfortable space to unwind after a long day with drinks and casual bites.</p>
+              <p class="meta-line">Hours: TODO (e.g., 16:00 – 23:30)</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="reception" class="section">
-      <h2>Reception, Policies &amp; Location</h2>
-      <div class="policy-grid">
-        <div>
+    <!-- Reception & Policies Section -->
+    <section id="reception" class="section container">
+      <p class="eyebrow dark">Guest Information</p>
+      <h2>Reception &amp; Policies</h2>
+      <div class="info-grid">
+        <div class="info-card">
           <h3>Check-in / Check-out</h3>
-          <!-- TODO: Confirm exact hotel times and ID/deposit rules -->
-          <p>Check-in: TODO · Check-out: TODO</p>
+          <!-- TODO: Confirm exact check-in/out times and ID rules -->
+          <p>Check-in: TODO (e.g., 2:00 PM)</p>
+          <p>Check-out: TODO (e.g., 12:00 PM)</p>
         </div>
-        <div>
-          <h3>Direct Desk</h3>
-          <!-- TODO: Add official phone/WhatsApp number (no live room locking in prototype) -->
-          <p>Phone / WhatsApp: TODO · Email: TODO</p>
+        <div class="info-card">
+          <h3>Direct Reception Desk</h3>
+          <!-- TODO: Add official phone/WhatsApp and email -->
+          <p>Phone / WhatsApp: TODO</p>
+          <p>Email: TODO</p>
         </div>
-        <div>
+        <div class="info-card">
           <h3>Location</h3>
-          <!-- TODO: Add street address, landmarks, and map embed/link -->
+          <!-- TODO: Add street address, landmarks, or Google Maps link -->
           <p>Address: TODO</p>
+          <p class="muted">Walk-in bookings welcome 24/7.</p>
         </div>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand-footer">E Paragon Hotel</span>
+      <!-- TODO: Add portfolio credit / disclaimer -->
+      <p>Frontend concept prototype · No live room locking or online payment.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-out Reservation Drawer -->
   <div id="drawer-backdrop" class="backdrop" hidden></div>
   <aside id="request-drawer" class="drawer" aria-label="Reservation Request" hidden>
     <div class="drawer-head">
-      <h2>Reservation Request</h2>
-      <button type="button" id="close-drawer-btn" aria-label="Close drawer">&times;</button>
+      <div>
+        <p class="eyebrow dark" style="margin:0;">Your Stay</p>
+        <h2>Reservation Request</h2>
+      </div>
+      <button type="button" id="close-drawer-btn" class="close-btn" aria-label="Close drawer">&times;</button>
     </div>
 
     <div id="request-items" class="drawer-body"></div>
 
     <fieldset class="addons">
-      <legend>Optional Notes (Mentioned to Reception)</legend>
-      <label><input type="checkbox" id="addon-restaurant"> Restaurant table / dining note</label>
-      <label><input type="checkbox" id="addon-lounge"> Bar/Lounge welcome inquiry</label>
+      <legend>Optional Notes for Reception</legend>
+      <label class="checkbox-row">
+        <input type="checkbox" id="addon-restaurant">
+        <span>Restaurant table / dining note</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="addon-lounge">
+        <span>Bar/Lounge welcome inquiry</span>
+      </label>
     </fieldset>
 
-    <label class="guest-field">
-      Guest Name
+    <div class="guest-field">
+      <label for="guest-name">Guest Name</label>
       <input type="text" id="guest-name" placeholder="Optional for summary">
-    </label>
+    </div>
 
     <div class="drawer-foot">
-      <p class="disclaimer">Frontend prototype: does not lock live room inventory.</p>
-      <p>Indicative Subtotal: <strong id="request-total">TODO</strong></p>
+      <div class="total-row">
+        <span>Indicative Subtotal</span>
+        <strong id="request-total">TODO</strong>
+      </div>
+      <p class="disclaimer">Frontend prototype: reception confirms final availability.</p>
       <div class="drawer-actions">
         <button type="button" id="copy-summary-btn" class="btn btn-outline">Copy Summary</button>
-        <a id="whatsapp-link" class="btn" href="#" target="_blank" rel="noopener">WhatsApp Desk</a>
+        <a id="whatsapp-link" class="btn btn-accent" href="#" target="_blank" rel="noopener">WhatsApp Desk</a>
       </div>
       <p id="copy-status" class="status" role="status"></p>
     </div>
   </aside>
-
-  <footer class="site-footer">
-    <!-- TODO: Add portfolio disclaimer / repo link -->
-    <p>E Paragon Hotel — Frontend Concept Prototype</p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
