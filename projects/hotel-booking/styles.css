@@ -697,3 +697,38 @@ body {
     display: none;
   }
 }
+
+/* Fix 1: Respect the [hidden] attribute on the drawer and backdrop */
+.drawer[hidden],
+.backdrop[hidden] {
+  display: none;
+}
+
+/* Optional: smooth slide animation when open */
+.drawer {
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.drawer[hidden] {
+  transform: translateX(100%);
+}
+
+/* Fix 2: Comfortable horizontal margins & breathing room on desktop and mobile */
+.container {
+  width: min(1120px, 100% - 3rem); /* ~24px minimum edge margin on small screens */
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.section {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.hero-content {
+  width: min(1120px, 100% - 3rem);
+  margin-inline: auto;
+}
